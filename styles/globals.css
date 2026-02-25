@@ -1,0 +1,111 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+@import "./animations.css";
+
+:root {
+  /* ─── White + Light Blue Pamphlet Palette ─── */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f0f6ff;
+  --bg-tertiary: #e4effc;
+  --text-primary: #1a2340;
+  --text-muted: #6b7fa3;
+  --accent: #3b82f6;
+  --accent-light: #93c5fd;
+  --accent-dark: #2563eb;
+  --accent-rgb: 59, 130, 246;
+  --border: #e2e8f0;
+  --border-light: #cbd5e1;
+
+  /* Gradient tokens */
+  --gradient-hero: linear-gradient(160deg, #ffffff 0%, #f0f6ff 40%, #e8f0fe 100%);
+  --gradient-card: linear-gradient(145deg, rgba(240, 246, 255, 0.7), rgba(255, 255, 255, 0.9));
+  --gradient-accent: linear-gradient(135deg, #3b82f6, #93c5fd);
+
+  --font-heading: "Syne", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Fluid typography */
+  --text-hero: clamp(3rem, 9vw, 10rem);
+  --text-section: clamp(2rem, 5vw, 5rem);
+  --text-large: clamp(1.25rem, 2vw, 1.75rem);
+  --text-base: 1rem;
+  --text-small: 0.875rem;
+
+  --radius-card: 20px;
+  --radius-btn: 100px;
+  --radius-sm: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --text-hero: 4rem;
+  }
+}
+
+html {
+  cursor: none;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+body {
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--gradient-hero);
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+::selection {
+  background-color: var(--accent-light);
+  color: var(--text-primary);
+}
+
+/* Smooth blue glow utility */
+.glow-blue {
+  box-shadow: 0 4px 20px rgba(var(--accent-rgb), 0.12),
+    0 1px 6px rgba(var(--accent-rgb), 0.08);
+}
+
+/* Glass card utility */
+.glass-card {
+  background: var(--gradient-card);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+}
+
+/* Noise overlay - much lighter for white theme */
+.noise-overlay {
+  opacity: 0.015 !important;
+}
+
+/* Custom scrollbar - blue themed */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-light);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
